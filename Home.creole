@@ -12,7 +12,7 @@ then execute {{{toplevel.py}}} from the project root. Python 3.1 is required, du
 
 No real API is provided. If you want to integrate {{{prologlib}}} into Python code, have a look at {{{prologlib.ui}}} to see how the processor has been called from within the interactive interpreter.
 
-Please be warned: ISO compliance is not complete, there are some [[MissingParts|missing functionalities]] you should be aware of. There are also some [[http://bitbucket.org/gpiancastelli/prologlib/issues|known issues]].
+Please be warned: ISO compliance is not complete, there are some [[missing functionalities|MissingParts]] you should be aware of. There are also some [[known issues|http://bitbucket.org/gpiancastelli/prologlib/issues]].
 
 {{{prologlib}}} is very slow. Extremely slow. So slow as to be embarassing. So slow as to be unusable for any serious (and even less serious) work. Slowness is probably due to how the stack driving the processor has been implemented. Strictly following the execution model described in the ISO standard, which has been likely tuned for clarity rather than efficiency, the stack grows by //copying// some structures from itself (each cell in the execution stack contains another stack where subgoals are stored). During execution, the data that need to be copied become bigger and bigger, thus leading to poor performance.
 
